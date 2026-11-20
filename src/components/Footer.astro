@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="top">
       <div class="lockup">
-        <a class="brand" href="/">{site.name}</a>
+        <a class="brand wordmark" href="/">{site.name}</a>
         <p>{site.tagline} · {site.footerLine}</p>
       </div>
       <nav aria-label="Footer" class="cols">
@@ -54,17 +54,17 @@ const year = new Date().getFullYear();
 <style>
   .footer { padding-block: 72px 32px; }
   .top { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr); gap: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--line); }
-  .brand { font-family: var(--font-display); font-weight: 900; font-size: clamp(56px, 8vw, 104px); letter-spacing: -.07em; line-height: .9; text-decoration: none; }
+  .brand { font-size: clamp(28px, 4vw, 44px); line-height: 1; text-decoration: none; }
   .lockup p { color: var(--muted); margin-top: 16px; max-width: 36ch; }
   .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .cols h2 { font-size: 11px; letter-spacing: .2em; margin-bottom: 16px; line-height: 1.2; }
   .cols ul { list-style: none; padding: 0; display: grid; gap: 10px; }
-  .cols a { text-decoration: none; color: #d6d6de; font-size: 15px; overflow-wrap: anywhere; }
-  .cols a:hover { color: #fff; }
+  .cols a { text-decoration: none; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+  .cols a:hover { color: var(--fg); }
   .base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 24px; color: var(--muted); font-size: 14px; }
   .legal { display: inline-flex; gap: 10px; }
   .legal a { color: var(--muted); text-decoration: none; }
-  .legal a:hover { color: #fff; }
+  .legal a:hover { color: var(--fg); }
   @media (max-width: 960px) { .top { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .cols { grid-template-columns: 1fr 1fr; } }
 </style>

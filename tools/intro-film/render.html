@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-@font-face { font-family: "Archivo"; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Inter"; src: url(inter.woff2) format("woff2"); font-weight: 100 900; }
 @font-face { font-family: "Manrope"; src: url(manrope.woff2) format("woff2"); font-weight: 200 800; }
 html, body { margin: 0; background: #000; }
 </style></head>
@@ -9,7 +9,8 @@ html, body { margin: 0; background: #000; }
 <script>
 // Synkro intro film. renderFrame(t) draws the frame at t seconds; the film is LEN seconds and loops.
 const LEN = 8.6;
-const V1 = "#5443d8", V2 = "#8b7dff", BG = "#050508";
+// The Synkro app's palette: its floor, its violet and the light violet it uses for accent text on dark.
+const V1 = "#6d59c8", V2 = "#a094dc", BG = "#07090d";
 const canvas = document.getElementById("c");
 let ctx = canvas.getContext("2d");               // swapped while a layer is drawn offscreen
 let W, H, M;                                   // M: the shorter side, for layouts that work in both shapes
@@ -23,7 +24,7 @@ const easeIO = (t) => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.p
 // while the word changes, rising into place. One size for every word, set by the widest.
 const WIDEST = "Streaming";
 function headline(text, since, total) {             // since: seconds since this word; total: into the film
-  ctx.font = "900 100px Archivo";
+  ctx.font = "700 100px Inter";
   const size = Math.min(M * .17, 100 * (W * .8) / ctx.measureText(WIDEST).width);
   const p = ease(since / .35);
   // A soft dark pool behind the words keeps them legible on bright shots without dimming the frame.
@@ -35,7 +36,7 @@ function headline(text, since, total) {             // since: seconds since this
   ctx.fillStyle = pool; ctx.fillRect(-size * 3.2, -size * 3.2, size * 6.4, size * 6.4);
   ctx.restore();
   ctx.save();
-  ctx.font = `900 ${size}px Archivo`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+  ctx.font = `700 ${size}px Inter`; ctx.letterSpacing = `${-.035 * size}px`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
   ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = size * .3; ctx.shadowOffsetY = size * .03;
   ctx.globalAlpha = ease(total / .25); ctx.fillStyle = "#fff";
   ctx.fillText("Sync", W / 2, H / 2 - size * .5);
@@ -137,7 +138,7 @@ function renderFrame(t) {
   ctx.beginPath(); ctx.roundRect(sc.x, sc.y, sc.w, sc.h, sc.r);
   ctx.lineWidth = Math.max(1, M * .0016); ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.stroke();
   // Flash on the cuts.
-  for (const cut of CUTS) { const d = t - cut; if (d >= 0 && d < .12) { ctx.fillStyle = `rgba(160,150,255,${.5 * (1 - d / .12)})`; ctx.fillRect(0, 0, W, H); } }
+  for (const cut of CUTS) { const d = t - cut; if (d >= 0 && d < .12) { ctx.fillStyle = `rgba(160,148,220,${.5 * (1 - d / .12)})`; ctx.fillRect(0, 0, W, H); } }
   // Vignette.
   const v = ctx.createRadialGradient(W / 2, H / 2, M * .35, W / 2, H / 2, Math.hypot(W, H) * .6);
   v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.15)");
@@ -146,7 +147,7 @@ function renderFrame(t) {
 
 window.setup = async (w, h) => {
   W = canvas.width = w; H = canvas.height = h; M = Math.min(w, h);
-  await document.fonts.load("900 100px Archivo"); await document.fonts.ready;
+  await document.fonts.load("700 100px Inter"); await document.fonts.ready;
   layerA.width = layerB.width = w; layerA.height = layerB.height = h;
   for (const name of ["music", ...CATS.map((c) => c.clip)]) await loadClip(name);
 };

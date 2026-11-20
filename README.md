@@ -18,7 +18,7 @@ npm run preview   # serve the built site
 | `src/data/site.ts` | All copy: hero, workflow steps, catalog stats, labels, artists, FAQ and glossary terms. Edit content here first. |
 | `src/data/roles.ts` | Who it's for: the eight user types (homepage switcher and `/for/*` pages) and the AI principles. |
 | `src/data/schema.ts` | Helpers that build schema.org structured data (FAQPage, BreadcrumbList, SoftwareApplication). |
-| `src/styles/global.css` | Design tokens (light and dark), type scale, buttons, dot-grid motif, motion. |
+| `src/styles/global.css` | Design tokens, type scale, buttons and motion. The site follows the Synkro app's design system (`frontend/src/styles/shell.css` and `frontend/docs/agent/design-system.md` in the app repo): the same near-black floor and charcoal panels, Inter type, 10–14px corners, and one restrained violet used as an accent, never as a large surface. When the app's tokens change, change them here too. |
 | `src/components/` | Homepage sections, header, footer, SEO head, FAQ, call to action. |
 | `src/pages/` | Routes. `for/[slug]` and `glossary/[slug]` generate one page per entry in the data files. |
 | `src/pages/llms.txt.ts` | Generates `/llms.txt`, a plain-text summary of the site for AI assistants. |
@@ -48,7 +48,7 @@ Adding a glossary term or a user type is a data change only: add an entry to `gl
 The homepage opens on a 9-second muted film (`public/intro/`) that plays once per browser session, full screen over the site, in 4K on large or high-resolution screens. The footage plays inset, in a rounded 16:9 screen on a dark ground (a band across the middle on phones), with the headline full size across it. It is drawn frame by frame on a canvas by `tools/intro-film/render.html` in Playwright's Chromium and encoded with ffmpeg; both need to be installed. To change it, edit that file, then from `tools/intro-film/`:
 
 ```bash
-cp ../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2 archivo.woff2
+cp ../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 inter.woff2
 cp ../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2 manrope.woff2
 ./prepare-footage.sh   # grades the clips in footage/ into frames
 npx http-server -p 8765 -s . &

@@ -11,6 +11,8 @@ export const site = {
     "Synkro helps creative teams find the right music by feeling, understand the rights behind every track, and clear sync licenses in days, not months. Discovery, rights, negotiation, and payment in one workflow.",
   locale: "en_US",
   email: "hello@zenmusicgroup.com",
+  // The Synkro app, where existing accounts sign in.
+  appUrl: "https://app.zenmusicgroup.com",
   // A Calendly or Cal.com link. Until one is set, "Book a demo" opens the sign-up form with a demo selected.
   bookingUrl: "",
   contactEmail: "contact@zenmusicgroup.com",

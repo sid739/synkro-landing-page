@@ -48,12 +48,13 @@ const tick = `<svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3 6-6.6"/></svg>`;
   .plan h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.02; }
   .plan ul { list-style: none; padding: 0; display: grid; gap: 10px; }
   .plan li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; color: var(--muted); line-height: 1.45; }
-  .ok { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); }
+  .ok { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); }
   .ok :global(svg) { width: 12px; height: 12px; fill: none; stroke: var(--accent-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .plan .btn { justify-self: start; margin-top: 6px; }
-  .launch { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .launch .eyebrow, .launch p { color: rgba(255, 255, 255, .82); }
-  .estimate { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .25); color: #fff; text-decoration: none; display: grid; gap: 4px; font-size: 15px; }
+  .launch { background: var(--violet-surface); border-color: var(--accent-border); }
+  .launch p { color: var(--muted); }
+  .estimate { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--accent-border); color: var(--fg); text-decoration: none; display: grid; gap: 4px; font-size: 15px; }
+  .estimate b { color: var(--accent-text); }
   .estimate b { font-size: 17px; }
   .estimate:hover b { text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 960px) { .plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .launch { grid-column: 1 / -1; } }

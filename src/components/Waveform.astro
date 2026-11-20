@@ -24,7 +24,6 @@ const rects = heights.map((h, i) => `<rect x="${i * (W + GAP)}" y="${(H - h) / 2
   svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .base { fill: currentColor; opacity: .18; }
   .lit { fill: var(--accent-text); clip-path: inset(0 0 0 0); }
-  :global(.band) .lit { fill: var(--on-band); }
   :global(.section-head) .wave { margin-inline: 0; }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .lit { clip-path: inset(0 100% 0 0); }

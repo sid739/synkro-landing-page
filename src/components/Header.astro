@@ -4,7 +4,7 @@ const current = Astro.url.pathname;
 ---
 <header class="header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>{site.name}</a>
+    <a class="brand wordmark" href="/" aria-label={`${site.name} home`}>{site.name}</a>
 
     <nav aria-label="Main">
       <ul class="links">
@@ -15,6 +15,7 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="actions">
+      <a class="signin" href={site.appUrl}>Sign in</a>
       <a class="btn btn-primary cta" href={earlyAccessHref}>Join waitlist</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
         <span class="sr-only">Menu</span><i></i><i></i>
@@ -24,21 +25,24 @@ const current = Astro.url.pathname;
   <nav id="mobile-nav" class="mobile" aria-label="Mobile" hidden>
     <ul class="wrap">
       {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href={site.appUrl}>Sign in</a></li>
       <li><a class="btn btn-primary" href={earlyAccessHref}>Join waitlist</a></li>
     </ul>
   </nav>
 </header>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+  .header { position: sticky; top: 0; z-index: 20; background: rgba(7, 9, 13, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line-soft); padding-top: env(safe-area-inset-top, 0px); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
-  .brand { font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: -.06em; text-decoration: none; }
+  .brand { font-size: 20px; text-decoration: none; }
+  .signin { font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none; padding: 0 8px; min-height: 44px; display: inline-flex; align-items: center; }
+  .signin:hover { color: var(--fg); }
   .links { display: flex; gap: 30px; list-style: none; padding: 0; }
   .links a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; }
   .links a:hover, .links a[aria-current="page"] { color: var(--fg); }
   .actions { display: flex; align-items: center; gap: 10px; }
   .cta { min-height: 44px; padding: 0 20px; font-size: 15px; }
-  .menu { width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; }
+  .menu { width: 44px; height: 44px; border-radius: var(--radius-md); border: 1px solid var(--field-line); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; }
   .menu:hover { border-color: var(--fg); }
   .menu { display: none; gap: 5px; align-content: center; }
   .menu i { display: block; width: 16px; height: 1.8px; background: currentColor; border-radius: 2px; transition: transform .2s; }
@@ -46,12 +50,13 @@ const current = Astro.url.pathname;
   .menu[aria-expanded="true"] i:last-of-type { transform: translateY(-3.4px) rotate(-45deg); }
   .mobile { border-top: 1px solid var(--line); background: var(--bg); }
   .mobile ul { list-style: none; display: grid; gap: 4px; padding-block: 16px 24px; }
-  .mobile a:not(.btn) { display: block; padding: 12px 0; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -.04em; }
+  .mobile a:not(.btn) { display: block; padding: 12px 0; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -.03em; }
   .mobile .btn { margin-top: 12px; width: 100%; }
   @media (max-width: 960px) {
     nav[aria-label="Main"] { display: none; }
     .menu { display: grid; }
   }
+  @media (max-width: 720px) { .signin { display: none; } }
   @media (max-width: 520px) { .cta { display: none; } }
 </style>
 

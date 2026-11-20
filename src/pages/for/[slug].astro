@@ -68,13 +68,13 @@ const others = roles.filter((o) => o.slug !== r.slug);
 <style>
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
   .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .cards li { background: #0d0d11; border: 1px solid #26262e; border-left: 3px solid #e5484d; border-radius: var(--radius-lg); padding: 28px; display: grid; gap: 12px; align-content: start; }
-  .cards .num { font-size: 36px; color: #3a3a44; line-height: 1; }
-  .cards p { color: #a8a8b4; }
+  .cards li { background: var(--surface); border: 1px solid var(--line); border-left: 2px solid var(--then); border-radius: var(--radius-lg); padding: 28px; display: grid; gap: 12px; align-content: start; }
+  .cards .num { font-size: 36px; color: #39424f; line-height: 1; }
+  .cards p { color: var(--muted); }
   .gains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .gains li { background: #000; color: #fff; border-radius: var(--radius-lg); padding: 30px; display: grid; gap: 12px; align-content: start; }
-  .gains .tick { background: #8b7dff; width: 30px; height: 30px; font-size: 14px; }
-  .gains p { color: #b9b9c4; }
+  .gains li { background: var(--violet-surface); border: 1px solid var(--accent-border); border-radius: var(--radius-lg); padding: 30px; display: grid; gap: 12px; align-content: start; }
+  .gains .tick { background: var(--accent-text); width: 30px; height: 30px; font-size: 14px; }
+  .gains p { color: var(--muted); }
   .features { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
   .features ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .features li { padding: 8px 14px; border-radius: 999px; background: rgba(0,0,0,.28); font-weight: 700; font-size: 14px; }

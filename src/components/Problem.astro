@@ -45,17 +45,17 @@ const cross = `<svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></
   .compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .side { border-radius: var(--radius-lg); padding: clamp(24px, 3vw, 40px); display: grid; gap: 22px; align-content: start; }
   .old { background: var(--surface); border: 1px solid var(--line); }
-  .new { background: #000; color: #fff; border: 1px solid #000; --muted: #a8a8b4; }
-  .new .eyebrow { color: #8b7dff; }
+  .new { background: var(--violet-surface); border: 1px solid var(--accent-border); }
+  .new .eyebrow { color: var(--accent-text); }
   ol { list-style: none; padding: 0; display: grid; gap: 4px; counter-reset: step; }
   li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
-  .new li { border-color: #26262e; font-weight: 600; }
+  .new li { border-color: var(--accent-border); font-weight: 600; }
   .old li { color: var(--muted); }
-  .mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); }
+  .mark { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); }
   .mark :global(svg) { width: 12px; height: 12px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
   .total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding-top: 6px; }
-  .total span { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-  .total b { font-family: var(--font-display); font-weight: 850; letter-spacing: -.03em; font-size: clamp(24px, 2.4vw, 32px); }
-  .new .total b { color: #8b7dff; }
+  .total span { font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .total b { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; font-size: clamp(24px, 2.4vw, 32px); }
+  .new .total b { color: var(--accent-text); }
   @media (max-width: 760px) { .compare { grid-template-columns: minmax(0, 1fr); } }
 </style>

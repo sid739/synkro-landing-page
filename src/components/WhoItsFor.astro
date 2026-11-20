@@ -113,30 +113,31 @@ const fileIcon = `<svg viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4z"/><path d
 <style>
   .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
 
-  /* The role names: big poster type; the one in view is lit violet. */
+  /* The role names, large; the one in view is lit and marked with the app's selected bar. */
   .names { display: grid; gap: clamp(28px, 3vw, 40px); }
   .group { display: grid; gap: 12px; }
   .group ul { list-style: none; padding: 0; display: grid; gap: 4px; }
-  .name { display: inline-block; font-family: var(--font-display); font-weight: 850; font-stretch: 68%; text-transform: uppercase; letter-spacing: -.005em;
-    font-size: clamp(32px, 3.8vw, 54px); line-height: .98; color: rgba(255, 255, 255, .3); text-decoration: none; transition: color .25s; }
-  .name:hover, .name:focus-visible { color: rgba(255, 255, 255, .75); }
-  .name.on { color: var(--accent-text); }
+  .name { display: inline-block; font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em;
+    font-size: clamp(26px, 3vw, 40px); line-height: 1.12; padding: 2px 0 2px 16px; border-left: 2px solid transparent; color: #5d6878; text-decoration: none; transition: color .25s, border-color .25s; }
+  .name:hover, .name:focus-visible { color: var(--muted); }
+  .name.on { color: var(--fg); border-left-color: var(--accent); }
+  .group > .eyebrow { padding-left: 18px; }
 
   /* Every panel sits in the same cell, so the stage is as tall as the tallest and never jumps. */
   .stage { position: sticky; top: 96px; display: grid; }
-  .panel { grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: #0d0d11; border: 1px solid #26262e;
+  .panel { grid-area: 1 / 1; display: grid; gap: 16px; align-content: start; padding: clamp(22px, 3vw, 36px); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line);
     visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
   .panel.on { visibility: visible; opacity: 1; transition: opacity .3s; }
   .panel .eyebrow { color: var(--accent-text); }
-  .panel h3 { font-size: clamp(26px, 2.6vw, 38px); line-height: 1.02; }
+  .panel h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; }
   .scene { align-self: start; }
   .scene .hl { color: var(--accent-text); }
-  .meter { display: grid; grid-template-columns: 110px minmax(0, 1fr) 44px; align-items: center; gap: 12px; padding: 12px 14px; background: #0d0d11; border: 1px solid #26262e; border-radius: 12px; }
+  .meter { display: grid; grid-template-columns: 110px minmax(0, 1fr) 44px; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
   .meter span { color: var(--muted); }
   .meter b { text-align: right; font-variant-numeric: tabular-nums; }
-  .more { justify-self: start; color: #fff; font-weight: 700; text-decoration: none; }
+  .more { justify-self: start; color: var(--accent-text); font-weight: 600; text-decoration: none; }
   .more:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .note { grid-area: 2 / 1; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .note { grid-area: 2 / 1; margin-top: 10px; font-size: 12px; color: var(--faint); }
 
   /* One column: the panel opens under the chosen name. */
   @media (max-width: 960px) {

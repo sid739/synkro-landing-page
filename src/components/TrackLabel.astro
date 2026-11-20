@@ -11,10 +11,8 @@ const { n, label, class: cls } = Astro.props;
 <style>
   .track { display: inline-flex; align-items: center; gap: .7em; }
   .no { color: var(--accent-text); }
-  :global(.band) .no { color: var(--on-band); }
   .sep { opacity: .5; }
   .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
   .eq i { width: 3px; height: 100%; border-radius: 1px; background: var(--accent-text); transform-origin: bottom; }
   .eq i:nth-child(1) { transform: scaleY(.55); } .eq i:nth-child(2) { transform: scaleY(1); } .eq i:nth-child(3) { transform: scaleY(.35); }
-  :global(.band) .eq i { background: var(--on-band); }
 </style>

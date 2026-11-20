@@ -69,59 +69,62 @@ const tick = `<svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3 6-6.6"/></svg>`;
   .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
   .pitch { display: grid; gap: 22px; justify-items: start; }
   .pitch h2 { font-size: clamp(34px, 4vw, 56px); max-width: 18ch; }
-  .alt { color: var(--on-band-muted); }
+  .alt { color: var(--muted); }
   .perks { list-style: none; padding: 0; display: grid; gap: 12px; }
   .perks[hidden] { display: none; }
   .perks li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; font-weight: 600; font-size: 17px; line-height: 1.4; }
-  .perks .ok { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #fff; }
-  .perks .ok :global(svg) { width: 13px; height: 13px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .perks .ok { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); }
+  .perks .ok :global(svg) { width: 13px; height: 13px; fill: none; stroke: var(--accent-text); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .anchor { display: block; scroll-margin-top: 140px; }
-  .alt a { color: #fff; font-weight: 700; text-underline-offset: 4px; }
+  .alt a { color: var(--fg); font-weight: 600; text-underline-offset: 4px; }
 
-  .card { background: #fff; color: #0b0b0f; border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); box-shadow: 0 30px 80px -40px rgba(10, 5, 60, .6); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); box-shadow: var(--sheen), 0 12px 40px rgba(0, 0, 0, .45); }
   /* Room for the sticky header, plus the card still rising in when a link lands here. */
   form, .done { scroll-margin-top: 140px; }
   form { display: grid; gap: 14px; }
   form[hidden] { display: none; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-  .field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: #3a3a44; }
-  .field small { font-weight: 500; color: #8a8a96; margin-left: 4px; }
-  .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #dcdce4; background: #f6f6f9; color: #0b0b0f;
+  /* Fields as in the app: recessed tiles with a visible edge, a violet border and halo when focused. */
+  .field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .field small { font-weight: 500; color: var(--faint); margin-left: 4px; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid var(--field-line); background: var(--surface); color: var(--fg);
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, .10), inset 0 -1px 0 rgba(255, 255, 255, .04);
     font: 500 16px var(--font-body); transition: border-color .15s, background-color .15s; }
   .field textarea { resize: vertical; min-height: 84px; }
-  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%236b6b76' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px; padding-right: 36px; }
-  .field :is(input, select, textarea):focus { outline: none; border-color: var(--accent); background-color: #fff; }
-  .field :is(input, select, textarea)[aria-invalid="true"] { border-color: #d93036; }
+  .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23a5afbd' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px; padding-right: 36px; }
+  .field :is(input, select, textarea):focus { outline: none; border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(0, 0, 0, .10), 0 0 0 3px var(--accent-faint); }
+  .field :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--then); }
+  .field option { background: var(--surface); color: var(--fg); }
 
-  .want { border: 0; padding: 4px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: 999px; background: #f0f0f4; }
+  /* Segmented controls, as in the app: a trough with the picked option raised. */
+  .want { border: 1px solid var(--line); padding: 4px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; border-radius: var(--radius-md); background: var(--bg); }
   .want label { position: relative; }
   .want input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .want span { display: grid; place-items: center; min-height: 44px; border-radius: 999px; font-weight: 700; font-size: 15px; color: #4a4a55; transition: background-color .15s, color .15s; }
-  .want input:checked + span { background: var(--accent); color: #fff; }
+  .want span { display: grid; place-items: center; min-height: 42px; border-radius: var(--radius-sm); font-weight: 600; font-size: 15px; color: var(--faint); transition: background-color .15s, color .15s; }
+  .want label:hover span { color: var(--fg); }
+  .want input:checked + span { background: var(--raised); color: var(--fg); box-shadow: var(--sheen); }
   .want input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* The second switch (waitlist or demo) is lighter, so the side switch above reads first. */
-  .want.minor { background: transparent; border: 1.5px solid #e4e4ea; width: fit-content; justify-self: center; grid-template-columns: auto auto; }
+  .want.minor { background: transparent; width: fit-content; justify-self: center; grid-template-columns: auto auto; }
   .want.minor span { min-height: 34px; padding: 0 16px; font-size: 14px; }
-  .want.minor input:checked + span { background: #f0f0f4; color: #0b0b0f; }
+  .want.minor input:checked + span { background: var(--surface-2); }
 
   .send { width: 100%; }
-  .band .card .send { background: var(--accent); }
-  .band .card .send:hover { background: #6152e6; }
   .send[disabled] { opacity: .6; cursor: progress; }
-  .status { font-size: 14px; font-weight: 600; color: #d93036; min-height: 0; }
+  .status { font-size: 14px; font-weight: 600; color: #d75b6b; min-height: 0; }
   .status:empty { display: none; }
   .status a { color: inherit; }
-  .fine { font-size: 13px; color: #6b6b76; text-align: center; }
+  .fine { font-size: 13px; color: var(--faint); text-align: center; }
   .fine a { color: inherit; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .done { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 36px 8px; outline: none; }
   .done[hidden] { display: none; }
-  .done .tick { width: 48px; height: 48px; }
+  .done .tick { width: 48px; height: 48px; background: var(--ok); color: #08130c; }
   .done .tick::before { width: 24px; height: 24px; }
   .done h3 { font-size: 30px; }
-  .done p { color: #4a4a55; max-width: 30ch; }
+  .done p { color: var(--muted); max-width: 30ch; }
 
   @media (max-width: 900px) { .inner { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .two { grid-template-columns: minmax(0, 1fr); } }
