@@ -1,0 +1,48 @@
+---
+// The page's one full-bleed moment: the intro film's shots looping behind a single oversized line.
+// The reel is built by tools/intro-film/make-reel.sh; its shots play in the order of `cats`, each
+// SHOT seconds with a FADE-second cross-fade between them, and the small label follows them, changing
+// halfway through each cross-fade.
+const cats = ["Film", "TV", "Ads", "Trailers", "Games", "Streaming", "Anything"];
+const SHOT = 2.5, FADE = 0.5;
+---
+<section class="reel" aria-labelledby="reel-title" data-reel data-cats={JSON.stringify(cats)} data-shot={SHOT} data-fade={FADE}>
+  <video muted loop playsinline preload="none" poster="/reel/reel.jpg" aria-hidden="true" data-reel-video>
+    <source src="/reel/reel.mp4" type="video/mp4" />
+  </video>
+  <div class="wrap inner">
+    <p class="now" aria-hidden="true"><i></i>Now playing · <span data-reel-cat>{cats[0]}</span></p>
+    <h2 id="reel-title">Every scene has a song. <span class="hl">Find it before picture lock</span></h2>
+  </div>
+</section>
+
+<style>
+  .reel { position: relative; overflow: hidden; display: grid; align-items: end; min-height: clamp(460px, 76vh, 760px); background: var(--bg) url(/reel/reel.jpg) center / cover; isolation: isolate; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  /* Darken the footage and fade it into the page above and below, so the band reads as part of it. */
+  .reel::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, var(--bg) 0%, rgba(7, 9, 13, .35) 22%, rgba(7, 9, 13, .35) 55%, rgba(14, 19, 27, .92) 92%, var(--panel) 100%); }
+  .inner { display: grid; gap: 22px; padding-block: clamp(80px, 12vw, 160px) clamp(48px, 7vw, 96px); width: 100%; }
+  h2 { font-size: clamp(46px, 8.2vw, 128px); line-height: .98; letter-spacing: -.045em; max-width: 13ch; }
+  h2 .hl { display: block; }
+  .now { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .now i { width: 8px; height: 8px; border-radius: 50%; background: var(--then); box-shadow: 0 0 0 4px rgba(208, 116, 128, .18); }
+  @media (prefers-reduced-motion: no-preference) { .now i { animation: rec 1.6s ease-in-out infinite; } }
+  @keyframes rec { 50% { opacity: .35; } }
+</style>
+
+<script>
+  // Plays only while on screen (and never for reduced motion, which keeps the still); the label
+  // follows the shot on screen.
+  const reel = document.querySelector<HTMLElement>("[data-reel]");
+  const video = reel?.querySelector<HTMLVideoElement>("[data-reel-video]");
+  if (reel && video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cats: string[] = JSON.parse(reel.dataset.cats ?? "[]");
+    const shot = Number(reel.dataset.shot), fade = Number(reel.dataset.fade);
+    const label = reel.querySelector<HTMLElement>("[data-reel-cat]")!;
+    video.addEventListener("timeupdate", () => { label.textContent = cats[Math.floor((video.currentTime + fade / 2) / shot) % cats.length] ?? ""; });
+    new IntersectionObserver(([e]) => {
+      if (e?.isIntersecting) video.play().catch(() => {}); else video.pause();
+    }, { threshold: 0.15 }).observe(reel);
+  }
+</script>

@@ -92,16 +92,17 @@ export const steps: Step[] = [
     mock: [{ text: "clearance_pack_certified.zip", kind: "file" }, { text: "Download package", kind: "ok" }] },
 ];
 
-export type Stat = { value?: number; suffix?: string; text?: string; label: string; body: string; wide?: boolean };
+// "featured" stats are the four the homepage shows; llms.txt lists them all.
+export type Stat = { value?: number; suffix?: string; text?: string; label: string; body: string; featured?: boolean };
 
 export const catalogStats: Stat[] = [
-  { value: 100000, suffix: "+", label: "Catalog", body: "master recordings ready to be discovered, filtered, shortlisted, and routed into licensing workflows.", wide: true },
+  { value: 100000, suffix: "+", label: "Catalog", body: "master recordings ready to be discovered, filtered, shortlisted, and routed into licensing workflows.", featured: true },
   { value: 1000, suffix: "+", label: "Subgenres", body: "niche musical subgenres for extremely precise search and filtering." },
   { value: 10000, suffix: "+", label: "Artists", body: "creators represented across the catalog." },
-  { value: 11000, suffix: "+", label: "Albums & Releases", body: "distinct releases spanning singles, EPs, and full-length records.", wide: true },
-  { value: 60000, suffix: "+", label: "One-Stop", body: "tracks cleared for both master and publishing, ready for immediate sync licensing.", wide: true },
-  { value: 20, suffix: "+", label: "Labels & Publishers", body: "labels, publishers and music companies, from Believe and Nuclear Blast to R&S Records and Bella Figura.", wide: true },
-  { text: "1956–2026", label: "Catalog era", body: "seven decades of recordings, from early masters to this week's releases.", wide: true },
+  { value: 11000, suffix: "+", label: "Albums & Releases", body: "distinct releases spanning singles, EPs, and full-length records." },
+  { value: 60000, suffix: "+", label: "One-Stop", body: "tracks cleared for both master and publishing, ready for immediate sync licensing.", featured: true },
+  { value: 20, suffix: "+", label: "Labels & Publishers", body: "labels, publishers and music companies, from Believe and Nuclear Blast to R&S Records and Bella Figura.", featured: true },
+  { text: "1956–2026", label: "Catalog era", body: "seven decades of recordings, from early masters to this week's releases.", featured: true },
 ];
 
 export const labels = [

@@ -81,7 +81,7 @@ h3 { font-size: clamp(20px, 1.9vw, 24px); }
 .wordmark { font-family: var(--font-wordmark); font-weight: 500; text-transform: uppercase; letter-spacing: .34em; }
 
 /* Sections alternate between the app's floor and its raised panel. */
-.section { padding-block: clamp(64px, 8vw, 104px); position: relative; overflow: clip; }
+.section { padding-block: clamp(56px, 6.5vw, 88px); position: relative; overflow: clip; }
 /* Two sections on the same background read as one stretch of page, so the second doesn't add its own
    full top padding on top of the first's bottom padding. (Component scripts can sit between sections.) */
 .section:not(.band, .ink):is(.section:not(.band, .ink) + script + *, .section:not(.band, .ink) + *),

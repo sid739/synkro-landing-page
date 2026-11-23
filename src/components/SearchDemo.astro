@@ -68,13 +68,16 @@ const searchIcon = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><pat
   @media (prefers-reduced-motion: no-preference) {
     .set.shown .r { animation: drop .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 110ms); }
     @keyframes drop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-    .set.waiting .r { opacity: 0; }
+    /* While the next brief types, the last results stay on, dimmed, so the box is never empty. */
+    .set .r { transition: opacity .3s; }
+    .set.stale .r { opacity: .32; }
   }
   @media (max-width: 560px) { .r { grid-template-columns: 34px minmax(0, 1fr) auto; } .badge { display: none; } .go { display: none; } .tabs span:not(.on) { display: none; } }
 </style>
 
 <script>
-  // Types each example brief, "presses" Search, then drops in its results; on to the next brief. Each
+  // Types each example brief over the last results (dimmed), "presses" Search, then drops in the new
+  // results; on to the next brief. Each
   // brief announces its category (search:brief) so the hero's headline can follow it. It starts once
   // the intro film has finished and runs only while on screen; for reduced motion the first brief and
   // its results simply stay.
@@ -94,23 +97,24 @@ const searchIcon = `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><pat
       const mo = new MutationObserver(() => { if (!root.classList.contains("intro")) { mo.disconnect(); done(); } });
       mo.observe(root, { attributes: true, attributeFilter: ["class"] });
     });
-    const show = (n: number, state: "waiting" | "shown") => sets.forEach((s, i) => {
+    const show = (n: number, state: "stale" | "shown") => sets.forEach((s, i) => {
       s.classList.toggle("on", i === n);
-      s.classList.toggle("waiting", i === n && state === "waiting");
+      s.classList.toggle("stale", i === n && state === "stale");
       s.classList.toggle("shown", i === n && state === "shown");
     });
+    let last = 0;   // the set on screen: the first is there from the start
     (async () => {
       await introDone();
       for (let n = 0; ; n = (n + 1) % sets.length) {
         await onScreen();
         const { cat = "", brief = "" } = sets[n].dataset;
-        show(n, "waiting");
+        show(last, "stale");
         box.dispatchEvent(new CustomEvent("search:brief", { bubbles: true, detail: { index: n, label: cat } }));
         typed.textContent = "";
         for (const ch of brief) { typed.textContent += ch; await wait(30); }
         await wait(300);
         go.classList.add("press"); await wait(160); go.classList.remove("press");
-        show(n, "shown");
+        show(n, "shown"); last = n;
         await wait(3600);
       }
     })();

@@ -2,7 +2,6 @@
 import Waveform from "./Waveform.astro";
 import TrackLabel from "./TrackLabel.astro";
 import { catalogStats } from "../data/site";
-import Constellation from "./Constellation.astro";
 import Artists from "./Artists.astro";
 ---
 <section class="section" id="catalog" aria-labelledby="catalog-title">
@@ -17,10 +16,9 @@ import Artists from "./Artists.astro";
   <Artists />
 
   <div class="wrap">
-    <Constellation />
     <dl class="stats" data-play>
-      {catalogStats.map((s, i) => (
-        <div class:list={["a", { wide: s.wide }]} style={`--i: ${i}`}>
+      {catalogStats.filter((s) => s.featured).map((s, i) => (
+        <div class="a" style={`--i: ${i}`}>
           <dt>{s.label}</dt>
           <dd class="num">{s.text ? s.text.split("–").map((part, j) => <>{j > 0 && <span class="dash">–</span>}{part}</>) : <><span data-count={s.value}>{s.value!.toLocaleString("en-US")}</span>{s.suffix && <span class="suffix">{s.suffix}</span>}</>}</dd>
           <dd class="body">{s.body}</dd>
@@ -33,17 +31,15 @@ import Artists from "./Artists.astro";
 <style>
 
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); }
-  .stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
-  .stats .wide { grid-column: span 2; }
+  .stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); padding: 24px; }
   .stats dt { order: 1; font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
   /* Bold numbers at normal width in the text colour. The tight tracking would let the dash in a
      range touch its years, so it gets room of its own. */
-  .stats .num { order: 2; font-size: clamp(44px, 4.6vw, 72px); line-height: 1; color: var(--fg); font-weight: 700; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .stats > div:not(.wide) .num { font-size: clamp(36px, 3.2vw, 50px); }
+  .stats .num { order: 2; font-size: clamp(30px, 3.2vw, 48px); line-height: 1; color: var(--fg); font-weight: 700; letter-spacing: -.04em; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .stats .suffix { margin-left: .04em; }
   .stats .dash { margin-inline: .14em; }
-  .stats .body { order: 3; color: var(--muted); font-size: 15px; max-width: 46ch; }
+  .stats .body { order: 3; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
   @media (max-width: 960px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } .stats .wide { grid-column: auto; } }
+  @media (max-width: 380px) { .stats { grid-template-columns: 1fr; } }
 </style>

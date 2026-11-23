@@ -25,8 +25,8 @@ npm run preview   # serve the built site
 | `src/scripts/motion.ts` | Scroll-triggered animations (reveal, staggered card sequences, typing, count-up). |
 | `src/scripts/cards.ts` | The light that follows the pointer across feature cards. |
 | `src/components/Cta.astro`, `api/lead.ts`, `src/lib/lead.ts` | The founding partner programme and early-access form (a licensee / rights holder switch picks the perks and roles shown), the Vercel Function that emails each sign-up through Resend, and the checks both apply. See "Sign-ups and analytics" below. |
-| `src/components/Doors.astro` | Two ways in under the hero, "I license music" and "I own music"; each opens the form on its side (`/#join-licensee`, `/#join-rights-holder`). |
-| `src/components/Problem.astro` | Clearing one song the usual way against the same steps on Synkro. |
+| `src/components/Problem.astro` | Clearing one song the usual way against the same steps on Synkro, then the two ways in, "I license music" and "I own music"; each opens the form on its side (`/#join-licensee`, `/#join-rights-holder`). |
+| `src/components/Reel.astro` | The page's one full-width moment: the intro film's shots looping (`public/reel/`, built by `tools/intro-film/make-reel.sh`) behind one oversized line. |
 | `src/components/Product.astro` | The product's feature cards in two tabs: find the music, and clear it and get paid. |
 | `src/components/Pricing.astro` | Pricing during the beta and at launch. |
 | `src/components/MobileCta.astro` | The sign-up bar on phones, shown once the first screen has scrolled away. |
@@ -37,7 +37,6 @@ npm run preview   # serve the built site
 | `src/components/SearchDemo.astro` | The hero's search demo: one example brief per category types itself, then its results drop in with their rights holders (`src/data/search.ts`). |
 | `src/components/TrackLabel.astro`, `Waveform.astro` | Music details: section labels as numbered tracks with an equaliser, and a waveform under each section title that sweeps into colour. |
 | `src/components/LogoStrip.astro` | The label and publisher logos under the hero (`labels` in `src/data/site.ts`). |
-| `src/components/BigMarquee.astro` | Oversized words drifting across the page, nudged along by scrolling. |
 | `tools/intro-film/` | Source of the homepage intro film (`public/intro/`). See "Intro film" below. |
 | `public/` | Static files: `og.png` share image, favicon, `robots.txt`, artist photos, label logos. |
 
@@ -67,7 +66,7 @@ ffmpeg -y -i /tmp/master-portrait.mp4 $X -level:v 4.0 -crf 21 $I/synkro-intro-po
 ffmpeg -y -i /tmp/master-portrait.mp4 $V -crf 31 $I/synkro-intro-portrait.webm
 ```
 
-Each category (Film, TV, Ads, Trailers, Games, Streaming) has its own clip. To change one, put the new clip in `footage/`, point its `clip` line in `prepare-footage.sh` at it (start time, length, grade), and re-run the steps above. A needle dropping onto a spinning record plays behind the closing Sync Anything (the `music` clip). The clips are from Pexels, which allows commercial use without credit.
+The colour grades live in `grades.sh`, shared with `make-reel.sh`, which builds the homepage reel (`public/reel/`) from the same clips: run it after changing a clip. Each category (Film, TV, Ads, Trailers, Games, Streaming) has its own clip. To change one, put the new clip in `footage/`, point its `clip` line in `prepare-footage.sh` at it (start time, length, grade), and re-run the steps above. A needle dropping onto a spinning record plays behind the closing Sync Anything (the `music` clip). The clips are from Pexels, which allows commercial use without credit.
 
 ## SEO and AEO built in
 

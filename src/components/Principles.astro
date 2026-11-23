@@ -21,7 +21,6 @@ const icons: Record<string, string> = {
       {principles.map((p, i) => (
         <li data-reveal style={`--rd: ${i * 90}ms`}>
           <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={icons[p.icon]} /></span>
-          <span class="n num">{String(i + 1).padStart(2, "0")}</span>
           <h3>{p.title}</h3>
           <p>{p.body}</p>
         </li>
@@ -32,13 +31,12 @@ const icons: Record<string, string> = {
 
 <style>
   .list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .list li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; display: grid; gap: 14px; align-content: start; overflow: hidden; }
-  .list li::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent); transform-origin: left; }
-  .icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text); }
-  .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .n { position: absolute; top: 24px; right: 26px; color: #39424f; font-size: 28px; }
-  .list h3 { font-size: 22px; }
+  /* A row, not cards: each principle hangs from a rule, so this section reads differently from the cards around it. */
+  .list li { display: grid; gap: 12px; align-content: start; padding-top: 22px; border-top: 1px solid var(--line); }
+  .icon { width: 40px; height: 40px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text); }
+  .icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .list h3 { font-size: 20px; }
   .list p { color: var(--muted); font-size: 15px; line-height: 1.6; }
   @media (max-width: 1060px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .list { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .list { grid-template-columns: 1fr; gap: 24px; } }
 </style>
