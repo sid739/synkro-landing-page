@@ -25,6 +25,8 @@ const rects = heights.map((h, i) => `<rect x="${i * (W + GAP)}" y="${(H - h) / 2
   .base { fill: currentColor; opacity: .18; }
   .lit { fill: var(--accent-text); clip-path: inset(0 0 0 0); }
   :global(.section-head) .wave { margin-inline: 0; }
+  /* While music plays, the waveform breathes with its loudness. */
+  :global(html.sound-playing) .wave svg { transition: transform .08s linear; transform: scaleY(calc(.55 + var(--lvl, 0) * 1.1)); }
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .lit { clip-path: inset(0 100% 0 0); }
     .wave.play .lit { animation: sweep 1.8s cubic-bezier(.4, 0, .2, 1) forwards; }

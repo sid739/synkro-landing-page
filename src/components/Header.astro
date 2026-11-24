@@ -1,5 +1,6 @@
 ---
 import { earlyAccessHref, nav, site } from "../data/site";
+import SoundToggle from "./SoundToggle.astro";
 const current = Astro.url.pathname;
 ---
 <header class="header">
@@ -15,6 +16,7 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="actions">
+      <SoundToggle />
       <a class="signin" href={site.appUrl}>Sign in</a>
       <a class="btn btn-primary cta" href={earlyAccessHref}>Join waitlist</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>

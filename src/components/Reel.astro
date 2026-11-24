@@ -29,6 +29,7 @@ const SHOT = 2.5, FADE = 0.5;
   .now i { width: 8px; height: 8px; border-radius: 50%; background: var(--then); box-shadow: 0 0 0 4px rgba(208, 116, 128, .18); }
   @media (prefers-reduced-motion: no-preference) { .now i { animation: rec 1.6s ease-in-out infinite; } }
   @keyframes rec { 50% { opacity: .35; } }
+  :global(html.sound-playing) .now i { animation: none; transition: transform .08s linear; transform: scale(calc(1 + var(--lvl, 0) * 1.2)); }
 </style>
 
 <script>
