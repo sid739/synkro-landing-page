@@ -16,6 +16,8 @@ import Cta from "../components/Cta.astro";
 import Faq from "../components/Faq.astro";
 import { homeFaq, site } from "../data/site";
 import { faqLd, softwareLd } from "../data/schema";
+import { trackNo } from "../data/tracklist";
+import { scenesReady } from "../data/scenes";
 ---
 <Base title="Music Licensing, in One Place" description={site.description} jsonLd={[softwareLd(), faqLd(homeFaq)]}>
   <IntroFilm slot="intro" />
@@ -23,7 +25,7 @@ import { faqLd, softwareLd } from "../data/schema";
   <LogoStrip />
   <Problem />
   <Reel />
-  <Scenes />
+  {scenesReady && <Scenes />}
   <Workflow />
   <Product />
   <Catalog />
@@ -34,7 +36,7 @@ import { faqLd, softwareLd } from "../data/schema";
   <Faq
     items={homeFaq}
     eyebrow="FAQ"
-    track={10}
+    track={trackNo("faq")}
     title='Frequently Asked <span class="hl">Questions</span>'
     lede="Search, rights and clearance, answered."
   />

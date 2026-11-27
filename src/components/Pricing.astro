@@ -1,6 +1,7 @@
 ---
 import Waveform from "./Waveform.astro";
 import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
 
 const plans = [
   {
@@ -12,11 +13,12 @@ const plans = [
     line: "Catalog ingestion, AI tagging, deal rooms and payment on signature, at no cost.",
   },
 ] as const;
+import { tones } from "../data/tones";
 ---
-<section class="section" id="pricing" aria-labelledby="pricing-title">
+<section class="section" id="pricing" data-tone={tones.violet} aria-labelledby="pricing-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <TrackLabel n={7} label="Pricing" />
+      <TrackLabel n={trackNo("pricing")} label="Pricing" />
       <h2 id="pricing-title">Free while we're <span class="hl">in beta</span></h2>
       <p class="lede">No subscriptions and no fees during the beta. We'll publish launch pricing, with at least 30 days' notice, before we charge for anything.</p>
       <Waveform seed={8} />

@@ -2,8 +2,9 @@
 import { builtFor, demoHref, earlyAccessHref } from "../data/site";
 import { searchExamples } from "../data/search";
 import SearchDemo from "./SearchDemo.astro";
+import { tones } from "../data/tones";
 ---
-<section class="stage" id="hero" aria-labelledby="hero-title">
+<section class="stage" id="hero" data-tone={tones.violet} aria-labelledby="hero-title">
   <div class="viewport" data-viewport>
     <div class="layer">
       <div class="wrap inner">

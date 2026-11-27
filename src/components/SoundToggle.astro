@@ -1,8 +1,8 @@
 ---
-import { scenes } from "../data/scenes";
-// The header's sound switch. It appears once there is music to play: on the homepage it plays the
+import { scenesReady } from "../data/scenes";
+// The header's sound switch. It appears once the scenes have all their music: on the homepage it plays the
 // scene section's music; elsewhere it takes the visitor there. While music plays its bars move with it.
-const hasMusic = scenes.some((s) => s.moods.some((m) => m.track));
+const hasMusic = scenesReady;
 ---
 {hasMusic && (
   <button class="sound" type="button" aria-pressed="false" aria-label="Sound" data-sound-toggle>

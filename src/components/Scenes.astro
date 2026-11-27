@@ -1,17 +1,19 @@
 ---
 import Waveform from "./Waveform.astro";
 import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
 import { scenes } from "../data/scenes";
+import { tones } from "../data/tones";
 
 // Pick a scene, then change the music under it: the same shot plays with three tracks in different moods.
 const first = scenes[0]!;
 const playIcon = `<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z"/></svg>`;
 const pauseIcon = `<svg viewBox="0 0 16 16"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z"/></svg>`;
 ---
-<section class="section" id="scenes" aria-labelledby="scenes-title" data-scenes>
+<section class="section" id="scenes" data-tone={tones.tv} aria-labelledby="scenes-title" data-scenes>
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <TrackLabel n={2} label="Listen" />
+      <TrackLabel n={trackNo("scenes")} label="Listen" />
       <h2 id="scenes-title">Same scene. <span class="hl">Three songs</span></h2>
       <p class="lede">Pick a scene, then change the music under it. Every track here is one-stop: one owner clears both the recording and the song.</p>
       <Waveform seed={9} />
@@ -28,7 +30,7 @@ const pauseIcon = `<svg viewBox="0 0 16 16"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2
       <div class="side">
         <div class="picker" role="tablist" aria-label="Scenes">
           {scenes.map((s, i) => (
-            <button type="button" role="tab" class="thumb" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-scene={s.id} style={`background-image: url(/scenes/${s.id}.jpg)`}>
+            <button type="button" role="tab" class="thumb" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-scene={s.id} data-scene-tone={s.tone} style={`background-image: url(/scenes/${s.id}.jpg)`}>
               <span>{s.title}</span>
             </button>
           ))}
@@ -98,8 +100,10 @@ const pauseIcon = `<svg viewBox="0 0 16 16"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2
 <script>
   // Scenes swap the shot (and, if music is playing, carry the same mood across); moods play their
   // track through the page's sound (src/scripts/sound.ts), restarting the shot so picture and music
-  // begin together. The header's sound switch asks for music with "sound:request".
+  // begin together, and the page's light takes the scene's tone while its music plays. The header's
+  // sound switch asks for music with "sound:request".
   import { play, stop, playing, type SoundChange } from "../scripts/sound";
+  import { ambient } from "../scripts/ambient";
   const root = document.querySelector<HTMLElement>("[data-scenes]");
   if (root) {
     const video = root.querySelector<HTMLVideoElement>("[data-scene-video]")!;
@@ -118,6 +122,7 @@ const pauseIcon = `<svg viewBox="0 0 16 16"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2
       if (playing() === src) { if (toggle) await stop(); else restart(); return; }
       picked = Number(button.dataset.index);
       restart();
+      ambient(thumbs.find((t) => t.dataset.scene === scene)!.dataset.sceneTone!);
       await play(src);
     };
 

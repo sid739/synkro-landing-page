@@ -3,8 +3,9 @@ import TrackLabel from "./TrackLabel.astro";
 import type { Faq } from "../data/site";
 interface Props { items: Faq[]; title?: string; eyebrow?: string; lede?: string; track?: number }
 const { items, title = "Questions, answered.", eyebrow = "FAQ", lede, track } = Astro.props;
+import { tones } from "../data/tones";
 ---
-<section class="section" id="faq" aria-labelledby="faq-title">
+<section class="section" id="faq" data-tone={tones.violet} aria-labelledby="faq-title">
   <div class="wrap grid">
     <div class="section-head" data-reveal>
       {track ? <TrackLabel n={track} label={eyebrow} /> : <p class="eyebrow">{eyebrow}</p>}
