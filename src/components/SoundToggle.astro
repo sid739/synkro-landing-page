@@ -1,0 +1,44 @@
+---
+import { scenesReady } from "../data/scenes";
+// The header's sound switch. It appears once the scenes have all their music: on the homepage it plays the
+// scene section's music; elsewhere it takes the visitor there. While music plays its bars move with it.
+const hasMusic = scenesReady;
+---
+{hasMusic && (
+  <button class="sound" type="button" aria-pressed="false" aria-label="Sound" data-sound-toggle>
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="text" data-sound-text>Sound off</span>
+  </button>
+)}
+
+<style>
+  .sound { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: var(--radius-md); border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 14px var(--font-body); cursor: pointer; }
+  .sound:hover { color: var(--fg); border-color: var(--field-line); }
+  .sound[aria-pressed="true"] { color: var(--fg); border-color: var(--accent-border); background: var(--accent-faint); }
+  .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .bars i { width: 3px; height: 100%; border-radius: 1px; background: currentColor; transform-origin: bottom; transform: scaleY(.5); }
+  .sound[aria-pressed="true"] .bars i { background: var(--accent-text); }
+  :global(html.sound-playing) .bars i { transition: transform .08s linear; }
+  :global(html.sound-playing) .bars i:nth-child(1) { transform: scaleY(calc(.25 + var(--b1, 0) * .75)); }
+  :global(html.sound-playing) .bars i:nth-child(2) { transform: scaleY(calc(.25 + var(--b2, 0) * .75)); }
+  :global(html.sound-playing) .bars i:nth-child(3) { transform: scaleY(calc(.25 + var(--b3, 0) * .75)); }
+  @media (max-width: 600px) { .text { display: none; } .sound { padding: 0 11px; min-height: 44px; } }
+</style>
+
+<script>
+  import { playing, stop, type SoundChange } from "../scripts/sound";
+  const button = document.querySelector<HTMLButtonElement>("[data-sound-toggle]");
+  if (button) {
+    const text = button.querySelector<HTMLElement>("[data-sound-text]")!;
+    button.addEventListener("click", () => {
+      if (playing()) { stop(); return; }
+      if (!document.querySelector("[data-scenes]")) { location.href = "/#scenes"; return; }
+      dispatchEvent(new CustomEvent("sound:request"));
+    });
+    addEventListener("sound:change", (e) => {
+      const on = (e as CustomEvent<SoundChange>).detail.playing;
+      button.setAttribute("aria-pressed", String(on));
+      text.textContent = on ? "Sound on" : "Sound off";
+    });
+  }
+</script>

@@ -26,7 +26,12 @@ npm run preview   # serve the built site
 | `src/scripts/cards.ts` | The light that follows the pointer across feature cards. |
 | `src/components/Cta.astro`, `api/lead.ts`, `src/lib/lead.ts` | The founding partner programme and early-access form (a licensee / rights holder switch picks the perks and roles shown), the Vercel Function that emails each sign-up through Resend, and the checks both apply. See "Sign-ups and analytics" below. |
 | `src/components/Problem.astro` | Clearing one song the usual way against the same steps on Synkro, then the two ways in, "I license music" and "I own music"; each opens the form on its side (`/#join-licensee`, `/#join-rights-holder`). |
-| `src/components/Reel.astro` | The page's one full-width moment: the intro film's shots looping (`public/reel/`, built by `tools/intro-film/make-reel.sh`) behind one oversized line. |
+| `src/components/Reel.astro` | The page's one full-width moment: the intro film's shots looping (`public/reel/`, built by `tools/intro-film/make-loops.sh`) behind one oversized line. |
+| `src/components/Scenes.astro`, `src/data/scenes.ts` | "Same scene, three songs": pick a scene (`public/scenes/<id>.mp4`, also built by `make-loops.sh`) and play three one-stop tracks in different moods under it. To add a track, put its excerpt (an MP3 of about 30 seconds) in `public/scenes/audio/` and fill in its `track` in `scenes.ts`. **The section, and the header's sound switch, stay hidden until all nine moods have a track** (`scenesReady`); the section numbers close up around it. |
+| `src/data/tracklist.ts` | The order of the homepage's numbered sections. Every section label gets its number from `trackNo("<id>")`, so adding, hiding or moving a section is a change here only. |
+| `src/scripts/sound.ts`, `src/components/SoundToggle.astro` | The page's one sound source and the header's sound switch. While music plays, the section labels' equalisers, the waveforms, the reel's dot and the weight of the big display lines (the hero, the reel line and "Find it. Clear it. Get paid") move with it, through CSS custom properties `--lvl`, `--b1`–`--b3` and the class `sound-playing` on `<html>`. |
+| `src/scripts/ambient.ts`, `src/data/tones.ts` | The page's ambient light: a soft glow behind everything that takes the colour of whatever is mid-screen. Each section names its colour with `data-tone`; the colours are sampled from the footage (the cinema's red seats, the sofa lamp, the lemon splash…). The reel changes it shot by shot, and a scene's music turns it to that scene's tone. Film grain lies over the whole page (`body::after` in `global.css`). |
+| `.giant` in `global.css` | A giant typographic moment, one line per `<span>`, each gaining weight as it scrolls up the screen (used for "Find it. Clear it. Get paid"). |
 | `src/components/Product.astro` | The product's feature cards in two tabs: find the music, and clear it and get paid. |
 | `src/components/Pricing.astro` | Pricing during the beta and at launch. |
 | `src/components/MobileCta.astro` | The sign-up bar on phones, shown once the first screen has scrolled away. |
@@ -66,7 +71,7 @@ ffmpeg -y -i /tmp/master-portrait.mp4 $X -level:v 4.0 -crf 21 $I/synkro-intro-po
 ffmpeg -y -i /tmp/master-portrait.mp4 $V -crf 31 $I/synkro-intro-portrait.webm
 ```
 
-The colour grades live in `grades.sh`, shared with `make-reel.sh`, which builds the homepage reel (`public/reel/`) from the same clips: run it after changing a clip. Each category (Film, TV, Ads, Trailers, Games, Streaming) has its own clip. To change one, put the new clip in `footage/`, point its `clip` line in `prepare-footage.sh` at it (start time, length, grade), and re-run the steps above. A needle dropping onto a spinning record plays behind the closing Sync Anything (the `music` clip). The clips are from Pexels, which allows commercial use without credit.
+The colour grades live in `grades.sh`, shared with `make-loops.sh`, which builds the homepage reel (`public/reel/`) and the scene loops (`public/scenes/`) from the same clips: run it after changing a clip. Each category (Film, TV, Ads, Trailers, Games, Streaming) has its own clip. To change one, put the new clip in `footage/`, point its `clip` line in `prepare-footage.sh` at it (start time, length, grade), and re-run the steps above. A needle dropping onto a spinning record plays behind the closing Sync Anything (the `music` clip). The clips are from Pexels, which allows commercial use without credit.
 
 ## SEO and AEO built in
 

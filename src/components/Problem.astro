@@ -1,6 +1,7 @@
 ---
 import Waveform from "./Waveform.astro";
 import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
 
 // Clearing one song the usual way, step by step, against the same steps on Synkro.
 const steps: [string, string][] = [
@@ -19,11 +20,12 @@ const doors = [
   { side: "licensee", title: "I license music", who: "Music supervisors, agencies, studios, game, film, TV and streaming teams.", join: "Join as a licensee", more: { href: "/for/music-supervisors/", label: "More for licensees" } },
   { side: "rights-holder", title: "I own music", who: "Record labels, publishers, distributors and catalog owners.", join: "List your catalog", more: { href: "/for/labels-and-publishers/", label: "More for rights holders" } },
 ] as const;
+import { tones } from "../data/tones";
 ---
-<section class="section" id="problem" aria-labelledby="problem-title">
+<section class="section" id="problem" data-tone={tones.tv} aria-labelledby="problem-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <TrackLabel n={1} label="The problem" />
+      <TrackLabel n={trackNo("problem")} label="The problem" />
       <h2 id="problem-title">One song. <span class="hl">Two ways to clear it</span></h2>
       <p class="lede">Most of the time it takes to license a song goes on finding owners and chasing replies, not on the deal itself.</p>
       <Waveform seed={1} />

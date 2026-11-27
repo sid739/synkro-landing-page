@@ -1,5 +1,6 @@
 ---
 import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
 import { site } from "../data/site";
 import { LIMITS, roleChoices } from "../lib/lead";
 
@@ -9,11 +10,12 @@ const perks = {
   "rights-holder": ["Catalog onboarding done with you, free", "Featured placement for your catalog at launch", "A direct line to the team, and a say in the roadmap", "Founding-partner terms at launch"],
 } as const;
 const tick = `<svg viewBox="0 0 16 16"><path d="M3.5 8.3l3 3 6-6.6"/></svg>`;
+import { tones } from "../data/tones";
 ---
-<section class="section band cta" id="early-access" aria-labelledby="cta-title">
+<section class="section band cta" id="early-access" data-tone={tones.violet} aria-labelledby="cta-title">
   <div class="wrap inner">
     <div class="pitch" data-reveal>
-      <TrackLabel n={8} label="Founding partners" />
+      <TrackLabel n={trackNo("early-access")} label="Founding partners" />
       <h2 id="cta-title">Become a <span class="hl">founding partner</span></h2>
       <p class="lede">We're bringing on a limited number of founding partners on each side before launch.</p>
       {Object.entries(perks).map(([side, list]) => (

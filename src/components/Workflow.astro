@@ -1,6 +1,7 @@
 ---
 import Waveform from "./Waveform.astro";
 import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
 import { phases, steps } from "../data/site";
 
 // A deterministic little waveform per clip, drawn as SVG bars.
@@ -12,11 +13,12 @@ const wave = (seed: number) => {
     return `<rect x="${i * 4}" y="${(20 - h) / 2}" width="2.4" height="${h}" rx="1.2"/>`;
   }).join("");
 };
+import { tones } from "../data/tones";
 ---
-<section class="section ink" id="how" aria-labelledby="how-title">
+<section class="section ink" id="how" data-tone={tones.violet} aria-labelledby="how-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <TrackLabel n={2} label="How it works" />
+      <TrackLabel n={trackNo("how")} label="How it works" />
       <h2 id="how-title">Licensing at the speed of <span class="hl">modern production</span></h2>
       <Waveform seed={2} />
     </div>

@@ -46,12 +46,28 @@
   color-scheme: dark;
 }
 
+/* The ambient light's colour, registered so it can ease from one tone to the next (src/scripts/ambient.ts). */
+@property --ambient { syntax: "<color>"; inherits: true; initial-value: #6d59c8; }
+:root { transition: --ambient 1.6s ease; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
+  margin: 0; color: var(--fg);
   font: 400 17px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+/* Site only (the app stays calm): a soft light behind the page, coloured by the footage nearest the
+   section on screen, and a faint film grain over everything. Both stay still for reduced motion. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 12% -8%, color-mix(in srgb, var(--ambient) 20%, transparent), transparent 70%),
+    radial-gradient(60% 50% at 100% 108%, color-mix(in srgb, var(--ambient) 13%, transparent), transparent 70%); }
+body::after { content: ""; position: fixed; inset: -100px; z-index: 90; pointer-events: none; opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: no-preference) {
+  body::after { animation: grain .6s steps(3) infinite; }
+  @keyframes grain { 33% { transform: translate(-37px, 21px); } 66% { transform: translate(24px, -43px); } }
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
@@ -87,7 +103,8 @@ h3 { font-size: clamp(20px, 1.9vw, 24px); }
 .section:not(.band, .ink):is(.section:not(.band, .ink) + script + *, .section:not(.band, .ink) + *),
 .section.ink:is(.section.ink + script + *, .section.ink + *) { padding-top: clamp(16px, 3vw, 40px); }
 .section-head { display: grid; gap: 20px; max-width: 900px; margin-bottom: clamp(40px, 5vw, 64px); }
-.ink { background: var(--panel); border-block: 1px solid var(--line-soft); }
+/* Raised sections let the ambient light through a little. */
+.ink { background: rgba(14, 19, 27, .78); border-block: 1px solid var(--line-soft); }
 /* The one highlighted band (the sign-up): the app's deep violet surface, never a bright fill. */
 .band { background: var(--violet-surface); border-block: 1px solid var(--accent-border); }
 
@@ -148,3 +165,21 @@ h3 { font-size: clamp(20px, 1.9vw, 24px); }
 .tick::before { content: ""; width: 12px; height: 12px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* A giant typographic moment: one line per span, each gaining weight as it scrolls up the screen
+   (where scroll-driven animation exists, and only with full motion). */
+.giant { font-size: clamp(56px, 16vw, 168px); line-height: .92; letter-spacing: -.055em; max-width: none; padding-bottom: .08em; }
+.giant > span { display: block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .giant > span { animation: weigh linear both; }
+    /* Its own rule, after the shorthand: the minifier would otherwise fold view() into the shorthand,
+       which browsers reject. */
+    .giant span { animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  }
+}
+@keyframes weigh { from { font-weight: 250; } to { font-weight: 800; } }
+
+/* While music plays (src/scripts/sound.ts), the page's display lines breathe with it. This sets the
+   weight axis directly, so it wins over the scroll weight above and lets go when the music stops. */
+html.sound-playing :is(#hero-title, #reel-title, .giant > span) { font-variation-settings: "wght" calc(560 + var(--lvl, 0) * 300); }

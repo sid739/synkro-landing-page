@@ -1,0 +1,177 @@
+---
+import Waveform from "./Waveform.astro";
+import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
+import { scenes } from "../data/scenes";
+import { tones } from "../data/tones";
+
+// Pick a scene, then change the music under it: the same shot plays with three tracks in different moods.
+const first = scenes[0]!;
+const playIcon = `<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z"/></svg>`;
+const pauseIcon = `<svg viewBox="0 0 16 16"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z"/></svg>`;
+---
+<section class="section" id="scenes" data-tone={tones.tv} aria-labelledby="scenes-title" data-scenes>
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <TrackLabel n={trackNo("scenes")} label="Listen" />
+      <h2 id="scenes-title">Same scene. <span class="hl">Three songs</span></h2>
+      <p class="lede">Pick a scene, then change the music under it. Every track here is one-stop: one owner clears both the recording and the song.</p>
+      <Waveform seed={9} />
+    </div>
+
+    <div class="stage" data-reveal>
+      <div class="screen">
+        <video muted loop playsinline preload="none" poster={`/scenes/${first.id}.jpg`} aria-hidden="true" data-scene-video>
+          <source src={`/scenes/${first.id}.mp4`} type="video/mp4" />
+        </video>
+        <p class="caption" aria-live="polite" data-caption>Choose a mood to play music under the scene</p>
+      </div>
+
+      <div class="side">
+        <div class="picker" role="tablist" aria-label="Scenes">
+          {scenes.map((s, i) => (
+            <button type="button" role="tab" class="thumb" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-scene={s.id} data-scene-tone={s.tone} style={`background-image: url(/scenes/${s.id}.jpg)`}>
+              <span>{s.title}</span>
+            </button>
+          ))}
+        </div>
+
+        {scenes.map((s, i) => (
+          <ol class="moods" role="tabpanel" aria-label={`Music for ${s.title.toLowerCase()}`} data-moods={s.id} hidden={i !== 0}>
+            {s.moods.map((m, j) => (
+              <li>
+                <button type="button" class="mood" aria-pressed="false" disabled={!m.track} data-src={m.track ? `/scenes/audio/${m.track.file}` : undefined}
+                  data-label={m.track ? `${m.track.title} by ${m.track.artist}` : undefined} data-index={j}>
+                  <span class="icon" aria-hidden="true"><i class="on" set:html={pauseIcon} /><i class="off" set:html={playIcon} /></span>
+                  <span class="what">
+                    <b>{m.label}</b>
+                    {m.track
+                      ? <small>{m.track.title} · {m.track.artist}{m.track.bpm && ` · ${m.track.bpm} BPM`}{m.track.key && ` · ${m.track.key}`}</small>
+                      : <small>Track to come</small>}
+                  </span>
+                  {m.track && <span class="clear">One-stop · {m.track.owner}</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+  .screen { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--sheen), 0 12px 40px rgba(0, 0, 0, .45); }
+  .screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; font-size: 14px; font-weight: 600; color: var(--fg);
+    background: linear-gradient(to top, rgba(7, 9, 13, .85), transparent); }
+
+  .side { display: grid; gap: 16px; }
+  .picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--panel) center / cover; cursor: pointer; overflow: hidden; padding: 0; }
+  .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7, 9, 13, .85), rgba(7, 9, 13, .15)); }
+  .thumb span { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 6px; text-align: left; font: 600 12px/1.25 var(--font-body); color: var(--muted); }
+  .thumb:hover span, .thumb[aria-selected="true"] span { color: var(--fg); }
+  .thumb[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-faint); }
+
+  .moods { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .moods[hidden] { display: none; }
+  .mood { width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; cursor: pointer;
+    border-radius: var(--radius-md); border: 1px solid var(--line); border-left: 2px solid transparent; background: var(--surface); color: var(--fg); font: inherit; transition: background-color .15s, border-color .15s; }
+  .mood:hover:not(:disabled) { background: var(--surface-2); }
+  .mood[aria-pressed="true"] { background: var(--raised); border-left-color: var(--accent); }
+  .mood:disabled { cursor: default; opacity: .55; }
+  .icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); }
+  .mood[aria-pressed="true"] .icon { background: var(--accent); }
+  .icon :global(svg) { width: 14px; height: 14px; fill: var(--fg); }
+  .icon .on { display: none; }
+  .mood[aria-pressed="true"] .icon .on { display: contents; }
+  .mood[aria-pressed="true"] .icon .off { display: none; }
+  .what { display: grid; gap: 2px; min-width: 0; }
+  .what b { font-size: 16px; font-weight: 650; }
+  .what small { color: var(--faint); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .clear { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(86, 176, 126, .14); border: 1px solid rgba(86, 176, 126, .38); white-space: nowrap; }
+
+  @media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .clear { display: none; } .mood { grid-template-columns: 40px minmax(0, 1fr); } }
+</style>
+
+<script>
+  // Scenes swap the shot (and, if music is playing, carry the same mood across); moods play their
+  // track through the page's sound (src/scripts/sound.ts), restarting the shot so picture and music
+  // begin together, and the page's light takes the scene's tone while its music plays. The header's
+  // sound switch asks for music with "sound:request".
+  import { play, stop, playing, type SoundChange } from "../scripts/sound";
+  import { ambient } from "../scripts/ambient";
+  const root = document.querySelector<HTMLElement>("[data-scenes]");
+  if (root) {
+    const video = root.querySelector<HTMLVideoElement>("[data-scene-video]")!;
+    const caption = root.querySelector<HTMLElement>("[data-caption]")!;
+    const thumbs = [...root.querySelectorAll<HTMLButtonElement>("[data-scene]")];
+    const idle = caption.textContent ?? "";
+    let scene = thumbs[0]!.dataset.scene!;
+    let picked = -1;   // the mood index last played, carried across scenes
+
+    const moods = () => [...root.querySelectorAll<HTMLButtonElement>(`[data-moods="${scene}"] .mood`)];
+    const restart = () => { video.currentTime = 0; video.play().catch(() => {}); };
+
+    // A click on the mood that is playing stops it; carrying a mood to another scene never does.
+    const pick = async (button: HTMLButtonElement, toggle = true) => {
+      const src = button.dataset.src!;
+      if (playing() === src) { if (toggle) await stop(); else restart(); return; }
+      picked = Number(button.dataset.index);
+      restart();
+      ambient(thumbs.find((t) => t.dataset.scene === scene)!.dataset.sceneTone!);
+      await play(src);
+    };
+
+    const showScene = (id: string) => {
+      scene = id;
+      thumbs.forEach((t) => { const on = t.dataset.scene === id; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      root.querySelectorAll<HTMLElement>("[data-moods]").forEach((l) => { l.hidden = l.dataset.moods !== id; });
+      video.poster = `/scenes/${id}.jpg`;
+      video.querySelector("source")!.src = `/scenes/${id}.mp4`;
+      video.load();
+      const carry = playing() ? moods()[picked] : undefined;
+      if (carry && !carry.disabled) pick(carry, false); else if (playing()) stop();
+    };
+
+    thumbs.forEach((t, i) => {
+      t.addEventListener("click", () => showScene(t.dataset.scene!));
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = thumbs[(i + d + thumbs.length) % thumbs.length]!;
+        next.focus(); showScene(next.dataset.scene!);
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>(".mood:not(:disabled)").forEach((b) => b.addEventListener("click", () => pick(b)));
+
+    // Reflect whatever is playing, whoever started it.
+    addEventListener("sound:change", (e) => {
+      const { src } = (e as CustomEvent<SoundChange>).detail;
+      let label = "";
+      root.querySelectorAll<HTMLButtonElement>(".mood").forEach((b) => {
+        const on = !!src && b.dataset.src === src;
+        b.setAttribute("aria-pressed", String(on));
+        if (on) label = b.dataset.label ?? "";
+      });
+      caption.textContent = label ? `Now playing: ${label}` : idle;
+    });
+
+    // The header's sound switch: play the mood last picked, or the first one available.
+    addEventListener("sound:request", () => {
+      const list = moods();
+      const button = list[picked] && !list[picked]!.disabled ? list[picked]! : list.find((b) => !b.disabled);
+      if (button) pick(button);
+    });
+
+    // The shot plays (silently) on its own only while on screen, and never for reduced motion, which
+    // keeps the still until a mood is picked.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      new IntersectionObserver(([e]) => { if (e?.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: 0.2 }).observe(video);
+    }
+  }
+</script>

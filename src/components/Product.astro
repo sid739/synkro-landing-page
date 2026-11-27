@@ -1,17 +1,19 @@
 ---
 import Waveform from "./Waveform.astro";
 import TrackLabel from "./TrackLabel.astro";
+import { trackNo } from "../data/tracklist";
 import "../styles/cards.css";
 const file = `<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>`;
 const holders = ["Master approval (Believe)", "Publisher 1 (Sony Publishing)", "Publisher 2 (Universal Publishing)"];
 const diffs = [["Territory", "North America", "Worldwide"], ["Media scope", "Web only", "All media & social"], ["Term length", "1 year", "3 years + options"]];
 const tabs = [{ id: "find", n: "01", label: "Find the music" }, { id: "clear", n: "02", label: "Clear it and get paid" }] as const;
+import { tones } from "../data/tones";
 ---
-<section class="section" id="product" aria-labelledby="product-title">
+<section class="section" id="product" data-tone={tones.streaming} aria-labelledby="product-title">
   <div class="wrap">
     <div class="part-head" data-reveal>
-      <TrackLabel n={3} label="The product" />
-      <h2 id="product-title">Find it. <span class="hl">Clear it.</span> Get paid</h2>
+      <TrackLabel n={trackNo("product")} label="The product" />
+      <h2 id="product-title" class="giant"><span>Find it.</span> <span class="hl">Clear it.</span> <span>Get paid</span></h2>
       <p class="lede">Bring in your catalog, search it by brief, then bring every rights holder into one deal room to agree, sign and pay.</p>
       <Waveform seed={3} />
     </div>

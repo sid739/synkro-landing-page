@@ -1,12 +1,14 @@
 ---
 // The page's one full-bleed moment: the intro film's shots looping behind a single oversized line.
-// The reel is built by tools/intro-film/make-reel.sh; its shots play in the order of `cats`, each
-// SHOT seconds with a FADE-second cross-fade between them, and the small label follows them, changing
-// halfway through each cross-fade.
+// The reel is built by tools/intro-film/make-loops.sh; its shots play in the order of `cats`, each
+// SHOT seconds with a FADE-second cross-fade between them. The small label and the page's ambient
+// light follow them, changing halfway through each cross-fade.
+import { tones, type Tone } from "../data/tones";
 const cats = ["Film", "TV", "Ads", "Trailers", "Games", "Streaming", "Anything"];
+const shotTones = cats.map((c) => tones[c.toLowerCase() as Tone]);
 const SHOT = 2.5, FADE = 0.5;
 ---
-<section class="reel" aria-labelledby="reel-title" data-reel data-cats={JSON.stringify(cats)} data-shot={SHOT} data-fade={FADE}>
+<section class="reel" aria-labelledby="reel-title" data-reel data-cats={JSON.stringify(cats)} data-shot={SHOT} data-fade={FADE} data-tone={tones.film} data-tones={JSON.stringify(shotTones)}>
   <video muted loop playsinline preload="none" poster="/reel/reel.jpg" aria-hidden="true" data-reel-video>
     <source src="/reel/reel.mp4" type="video/mp4" />
   </video>
@@ -29,18 +31,27 @@ const SHOT = 2.5, FADE = 0.5;
   .now i { width: 8px; height: 8px; border-radius: 50%; background: var(--then); box-shadow: 0 0 0 4px rgba(208, 116, 128, .18); }
   @media (prefers-reduced-motion: no-preference) { .now i { animation: rec 1.6s ease-in-out infinite; } }
   @keyframes rec { 50% { opacity: .35; } }
+  :global(html.sound-playing) .now i { animation: none; transition: transform .08s linear; transform: scale(calc(1 + var(--lvl, 0) * 1.2)); }
 </style>
 
 <script>
-  // Plays only while on screen (and never for reduced motion, which keeps the still); the label
-  // follows the shot on screen.
+  // Plays only while on screen (and never for reduced motion, which keeps the still); the label, and
+  // while the reel is mid-screen the page's light, follow the shot on screen.
+  import { ambient, whileCentred } from "../scripts/ambient";
   const reel = document.querySelector<HTMLElement>("[data-reel]");
   const video = reel?.querySelector<HTMLVideoElement>("[data-reel-video]");
   if (reel && video && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const cats: string[] = JSON.parse(reel.dataset.cats ?? "[]");
     const shot = Number(reel.dataset.shot), fade = Number(reel.dataset.fade);
     const label = reel.querySelector<HTMLElement>("[data-reel-cat]")!;
-    video.addEventListener("timeupdate", () => { label.textContent = cats[Math.floor((video.currentTime + fade / 2) / shot) % cats.length] ?? ""; });
+    const shotTones: string[] = JSON.parse(reel.dataset.tones ?? "[]");
+    let centred = false;
+    whileCentred(reel, (c) => { centred = c; });
+    video.addEventListener("timeupdate", () => {
+      const i = Math.floor((video.currentTime + fade / 2) / shot) % cats.length;
+      label.textContent = cats[i] ?? "";
+      if (centred && shotTones[i]) ambient(shotTones[i]);
+    });
     new IntersectionObserver(([e]) => {
       if (e?.isIntersecting) video.play().catch(() => {}); else video.pause();
     }, { threshold: 0.15 }).observe(reel);
